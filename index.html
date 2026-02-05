@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>一度领先 - 校园节能排名系统</title>
+    
+    <!-- 网站图标 -->
+    <link rel="icon" type="image/png" href="img/一度领先.png">
+    <link rel="apple-touch-icon" href="img/一度领先.png">
+    
+    <!-- Google Fonts - Inter + Space Grotesk -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome 图标库 -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    
+    <!-- 样式表 -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/ranking.css">
+    <link rel="stylesheet" href="css/tips.css">
+</head>
+<body>
+    <!-- 极光背景层 -->
+    <div class="aurora-container">
+        <div class="aurora aurora-1"></div>
+        <div class="aurora aurora-2"></div>
+        <div class="aurora aurora-3"></div>
+        <div class="aurora aurora-4"></div>
+    </div>
+    
+    <!-- 噪点纹理覆盖层 -->
+    <div class="noise-overlay"></div>
+
+    <!-- 导航栏 -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <img src="img/一度领先.png" alt="一度领先" class="logo-img">
+                <span class="logo-text">一度领先</span>
+            </div>
+            <div class="nav-menu">
+                <a href="#dashboard" class="nav-link active" data-section="dashboard">
+                    <i class="fas fa-home"></i>
+                    <span>首页</span>
+                </a>
+                <a href="#ranking" class="nav-link" data-section="ranking">
+                    <i class="fas fa-trophy"></i>
+                    <span>排行榜</span>
+                </a>
+                <a href="#certificate" class="nav-link" data-section="certificate">
+                    <i class="fas fa-certificate"></i>
+                    <span>电子证书</span>
+                </a>
+                <a href="#tips" class="nav-link" data-section="tips">
+                    <i class="fas fa-lightbulb"></i>
+                    <span>节能贴士</span>
+                </a>
+                <a href="#feedback" class="nav-link" data-section="feedback">
+                    <i class="fas fa-comment-dots"></i>
+                    <span>意见反馈</span>
+                </a>
+            </div>
+            <div class="nav-auth">
+                <button class="btn-auth">
+                    <i class="fas fa-key"></i>
+                    <span>寝室授权</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主内容区域 -->
+    <main class="main-content">
+        <!-- 仪表板区域 -->
+        <section id="dashboard" class="section active">
+            <!-- 头部标题 -->
+            <div class="dashboard-header">
+                <div class="header-badge">
+                    <i class="fas fa-leaf"></i>
+                    <span>绿色校园</span>
+                </div>
+                <h1 class="main-title">
+                    <span class="title-line">一度领先</span>
+                    <span class="title-sub">节能排名系统</span>
+                </h1>
+                <p class="main-subtitle">节约每一度电，领先每一步</p>
+            </div>
+
+            <!-- 统计卡片网格 -->
+            <div class="stats-grid">
+                <div class="stat-card" data-tilt>
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon">
+                        <i class="fas fa-bolt"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>当前节约电量</h3>
+                        <div class="stat-value-wrapper">
+                            <span class="stat-value counter" data-count="128.5" data-decimals="1">0</span>
+                            <span class="stat-unit">度</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>较昨日 +12.3%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-tilt>
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon trophy">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>当前排名</h3>
+                        <div class="stat-value-wrapper">
+                            <span class="stat-value counter" data-count="15">0</span>
+                            <span class="stat-unit">名</span>
+                        </div>
+                        <div class="stat-trend positive">
+                            <i class="fas fa-arrow-up"></i>
+                            <span>上升 3 名</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-tilt>
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon progress-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>进步幅度</h3>
+                        <div class="stat-value-wrapper">
+                            <span class="stat-prefix">+</span>
+                            <span class="stat-value counter" data-count="23">0</span>
+                            <span class="stat-unit">%</span>
+                        </div>
+                        <div class="stat-trend">
+                            <span>较上月表现</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stat-card" data-tilt>
+                    <div class="stat-glow"></div>
+                    <div class="stat-icon coins">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="stat-content">
+                        <h3>节能积分</h3>
+                        <div class="stat-value-wrapper">
+                            <span class="stat-value counter" data-count="256">0</span>
+                            <span class="stat-unit">分</span>
+                        </div>
+                        <div class="stat-trend">
+                            <span>可兑换奖励</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 时间选择器 -->
+            <div class="time-selector">
+                <button class="time-btn active" data-period="day">
+                    <span>今日</span>
+                </button>
+                <button class="time-btn" data-period="week">
+                    <span>本周</span>
+                </button>
+                <button class="time-btn" data-period="month">
+                    <span>本月</span>
+                </button>
+            </div>
+
+            <!-- 图表容器 -->
+            <div class="chart-section">
+                <div class="chart-header">
+                    <h2>用电趋势</h2>
+                    <div class="chart-legend">
+                        <span class="legend-item">
+                            <span class="legend-dot current"></span>
+                            当前用电
+                        </span>
+                        <span class="legend-item">
+                            <span class="legend-dot average"></span>
+                            平均水平
+                        </span>
+                    </div>
+                </div>
+                <div class="chart-container">
+                    <canvas id="energyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <!-- 排行榜区域 -->
+        <section id="ranking" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-trophy"></i>
+                    节能排行榜
+                </h2>
+                <p class="section-subtitle">实时更新，见证每一份努力</p>
+            </div>
+
+            <!-- 筛选控制 -->
+            <div class="filter-bar">
+                <div class="filter-group">
+                    <label>楼栋</label>
+                    <select id="buildingFilter" class="filter-select">
+                        <option value="all">所有楼栋</option>
+                        <option value="A01">A01号楼</option>
+                        <option value="A02">A02号楼</option>
+                        <option value="A03">A03号楼</option>
+                        <option value="A04">A04号楼</option>
+                        <option value="A05">A05号楼</option>
+                        <option value="A06">A06号楼</option>
+                        <option value="B01">B01号楼</option>
+                        <option value="B02">B02号楼</option>
+                        <option value="B03">B03号楼</option>
+                        <option value="B04">B04号楼</option>
+                        <option value="B05">B05号楼</option>
+                        <option value="B06">B06号楼</option>
+                    </select>
+                </div>
+                <div class="filter-group">
+                    <label>楼层</label>
+                    <select id="floorFilter" class="filter-select">
+                        <option value="all">所有楼层</option>
+                        <option value="1">1层</option>
+                        <option value="2">2层</option>
+                        <option value="3">3层</option>
+                        <option value="4">4层</option>
+                        <option value="5">5层</option>
+                        <option value="6">6层</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- 排行榜标签页 -->
+            <div class="ranking-tabs">
+                <button class="tab-btn active" data-tab="saving">
+                    <i class="fas fa-leaf"></i>
+                    节约量榜
+                </button>
+                <button class="tab-btn" data-tab="progress">
+                    <i class="fas fa-rocket"></i>
+                    进步榜
+                </button>
+                <button class="tab-btn" data-tab="total">
+                    <i class="fas fa-chart-bar"></i>
+                    总用电量
+                </button>
+            </div>
+
+            <!-- 排行榜列表 -->
+            <div class="ranking-list" id="rankingList">
+                <!-- 排行榜内容将通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 优秀寝室展示 -->
+        <section id="excellent-dorms" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-star"></i>
+                    优秀环保寝室
+                </h2>
+                <p class="section-subtitle">榜样的力量，激励前行</p>
+            </div>
+            <div class="excellent-grid">
+                <!-- 优秀寝室卡片将通过JS动态生成 -->
+            </div>
+        </section>
+
+        <!-- 节能贴士区域 -->
+        <section id="tips" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-lightbulb"></i>
+                    个性化节能建议
+                </h2>
+                <p class="section-subtitle">根据您的用电情况，为您提供专属的节能建议</p>
+            </div>
+            
+            <div class="tips-content">
+                <!-- 用电分析 -->
+                <div class="energy-analysis">
+                    <div class="analysis-card">
+                        <div class="analysis-header">
+                            <div class="analysis-icon">
+                                <i class="fas fa-chart-pie"></i>
+                            </div>
+                            <div class="analysis-title">
+                                <h3>用电分析</h3>
+                                <p>您的用电数据概览</p>
+                            </div>
+                        </div>
+                        <div class="analysis-stats">
+                            <div class="analysis-stat">
+                                <span class="stat-label">日均用电</span>
+                                <span class="stat-value" id="dailyUsage">3.2 度</span>
+                            </div>
+                            <div class="analysis-stat">
+                                <span class="stat-label">夜间用电占比</span>
+                                <span class="stat-value" id="nightUsage">42%</span>
+                            </div>
+                            <div class="analysis-stat">
+                                <span class="stat-label">空调耗电</span>
+                                <span class="stat-value" id="acUsage">1.8 度/日</span>
+                            </div>
+                        </div>
+                        <div class="analysis-chart">
+                            <canvas id="energyUsageChart"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 建议列表 -->
+                <div class="suggestions-container">
+                    <h3>为您推荐的节能建议</h3>
+                    <div class="suggestions-list" id="suggestionsList">
+                        <!-- 节能建议将通过JS动态生成 -->
+                    </div>
+                </div>
+
+                <!-- 操作按钮 -->
+                <div class="tips-actions">
+                    <button class="btn-primary" id="refreshTips">
+                        <i class="fas fa-sync"></i>
+                        刷新建议
+                    </button>
+                    <button class="btn-secondary" id="saveTips">
+                        <i class="fas fa-download"></i>
+                        保存建议
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- 电子证书区域 -->
+        <section id="certificate" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-certificate"></i>
+                    电子证书
+                </h2>
+                <p class="section-subtitle">您的荣誉，您的努力的证明</p>
+            </div>
+            <div class="certificate-content glass-card">
+                <div class="certificate-placeholder">
+                    <i class="fas fa-award"></i>
+                    <h3>暂无证书</h3>
+                    <p>继续努力节能，当您的寝室达到优秀标准时，将获得电子证书！</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 意见反馈区域 -->
+        <section id="feedback" class="section">
+            <div class="section-header">
+                <h2 class="section-title">
+                    <i class="fas fa-comment-dots"></i>
+                    意见反馈
+                </h2>
+                <p class="section-subtitle">您的建议是我们进步的动力</p>
+            </div>
+            <div class="feedback-content glass-card">
+                <form id="feedbackForm" class="feedback-form">
+                    <div class="form-group">
+                        <label for="feedbackType">反馈类型</label>
+                        <select id="feedbackType" class="filter-select">
+                            <option value="suggestion">功能建议</option>
+                            <option value="bug">问题反馈</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="feedbackContent">反馈内容</label>
+                        <textarea id="feedbackContent" rows="5" placeholder="请输入您的建议或意见..."></textarea>
+                    </div>
+                    <button type="submit" class="btn-primary">
+                        <i class="fas fa-paper-plane"></i>
+                        提交反馈
+                    </button>
+                </form>
+            </div>
+        </section>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-logo">
+                <i class="fas fa-bolt"></i>
+                <span>一度领先</span>
+            </div>
+            <p class="footer-slogan">节约每一度电，领先每一步</p>
+            <p class="footer-privacy">
+                <i class="fas fa-shield-alt"></i>
+                数据仅用于节能分析与排行，严格保护隐私
+            </p>
+            <p class="footer-copyright">© 2026 一度领先 | 校园节能排名系统</p>
+        </div>
+    </footer>
+
+    <!-- 脚本 -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/chart.js"></script>
+    <script src="js/ranking.js"></script>
+    <script src="js/tips.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

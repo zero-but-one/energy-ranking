@@ -1,0 +1,400 @@
+/* ================================================
+   节能建议样式
+   ================================================ */
+
+/* 建议区域容器 */
+.tips-section {
+    padding: 2rem 0;
+}
+
+.tips-header {
+    text-align: center;
+    margin-bottom: 3rem;
+}
+
+.tips-header h2 {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.tips-header p {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+}
+
+/* 建议卡片网格 */
+.tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+}
+
+/* 建议卡片 */
+.tip-card {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transition: var(--transition-base);
+    overflow: hidden;
+    animation: fadeInUp 0.6s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.tip-card:nth-child(1) { animation-delay: 0.1s; }
+.tip-card:nth-child(2) { animation-delay: 0.2s; }
+.tip-card:nth-child(3) { animation-delay: 0.3s; }
+.tip-card:nth-child(4) { animation-delay: 0.4s; }
+.tip-card:nth-child(5) { animation-delay: 0.5s; }
+.tip-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* 卡片悬停效果 */
+.tip-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--aurora-1), var(--aurora-3));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.tip-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(0, 212, 170, 0.3);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 60px rgba(0, 212, 170, 0.1);
+}
+
+.tip-card:hover::before {
+    transform: scaleX(1);
+}
+
+/* 卡片图标 */
+.tip-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, rgba(0, 212, 170, 0.15), rgba(6, 182, 212, 0.1));
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    border-radius: var(--radius-lg);
+    margin-bottom: 1.5rem;
+    transition: var(--transition-base);
+}
+
+.tip-icon i {
+    font-size: 1.75rem;
+    color: var(--aurora-1);
+    transition: var(--transition-base);
+}
+
+.tip-card:hover .tip-icon {
+    background: linear-gradient(135deg, var(--aurora-1), var(--aurora-3));
+    border-color: transparent;
+    transform: scale(1.1) rotate(5deg);
+    box-shadow: 0 8px 25px rgba(0, 212, 170, 0.3);
+}
+
+.tip-card:hover .tip-icon i {
+    color: white;
+    transform: scale(1.1);
+}
+
+/* 不同类型卡片的颜色变化 */
+.tip-card.type-electricity .tip-icon {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.15), rgba(245, 158, 11, 0.1));
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.tip-card.type-electricity .tip-icon i {
+    color: var(--color-gold);
+}
+
+.tip-card.type-electricity:hover .tip-icon {
+    background: linear-gradient(135deg, var(--color-gold), #f59e0b);
+}
+
+.tip-card.type-water .tip-icon {
+    background: linear-gradient(135deg, rgba(6, 182, 212, 0.15), rgba(59, 130, 246, 0.1));
+    border-color: rgba(6, 182, 212, 0.2);
+}
+
+.tip-card.type-water .tip-icon i {
+    color: var(--aurora-3);
+}
+
+.tip-card.type-water:hover .tip-icon {
+    background: linear-gradient(135deg, var(--aurora-3), #3b82f6);
+}
+
+.tip-card.type-habit .tip-icon {
+    background: linear-gradient(135deg, rgba(124, 58, 237, 0.15), rgba(236, 72, 153, 0.1));
+    border-color: rgba(124, 58, 237, 0.2);
+}
+
+.tip-card.type-habit .tip-icon i {
+    color: var(--aurora-2);
+}
+
+.tip-card.type-habit:hover .tip-icon {
+    background: linear-gradient(135deg, var(--aurora-2), var(--aurora-4));
+}
+
+/* 卡片标题 */
+.tip-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+    line-height: 1.4;
+}
+
+/* 卡片内容 */
+.tip-content {
+    font-size: 0.95rem;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* 节能效果标签 */
+.tip-effect {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, rgba(34, 197, 94, 0.15), rgba(34, 197, 94, 0.05));
+    border: 1px solid rgba(34, 197, 94, 0.2);
+    border-radius: var(--radius-full);
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: var(--color-primary);
+}
+
+.tip-effect i {
+    font-size: 0.9rem;
+}
+
+/* ================================================
+   建议分类标签
+   ================================================ */
+.tips-categories {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2.5rem;
+    flex-wrap: wrap;
+}
+
+.category-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.category-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.category-btn.active {
+    background: linear-gradient(135deg, var(--aurora-1), var(--aurora-3));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+}
+
+/* ================================================
+   每日一贴
+   ================================================ */
+.daily-tip {
+    position: relative;
+    background: linear-gradient(135deg, rgba(0, 212, 170, 0.1), rgba(124, 58, 237, 0.05));
+    border: 1px solid rgba(0, 212, 170, 0.2);
+    border-radius: var(--radius-xl);
+    padding: 2.5rem;
+    margin-bottom: 3rem;
+    overflow: hidden;
+}
+
+.daily-tip::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -20%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(0, 212, 170, 0.15), transparent 70%);
+    animation: pulse 4s ease-in-out infinite;
+}
+
+@keyframes pulse {
+    0%, 100% {
+        transform: scale(1);
+        opacity: 0.5;
+    }
+    50% {
+        transform: scale(1.2);
+        opacity: 0.8;
+    }
+}
+
+.daily-tip-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    background: linear-gradient(135deg, var(--aurora-1), var(--aurora-3));
+    border-radius: var(--radius-full);
+    color: white;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+}
+
+.daily-tip-badge i {
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+    50% {
+        opacity: 0.6;
+        transform: scale(1.2);
+    }
+}
+
+.daily-tip-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 1rem;
+}
+
+.daily-tip-content {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    max-width: 800px;
+}
+
+/* ================================================
+   统计摘要
+   ================================================ */
+.tips-summary {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1.5rem;
+    margin-bottom: 3rem;
+}
+
+.summary-card {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    text-align: center;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transition: var(--transition-base);
+}
+
+.summary-card:hover {
+    transform: translateY(-4px);
+    border-color: rgba(0, 212, 170, 0.3);
+}
+
+.summary-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+.summary-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--aurora-1);
+    margin-bottom: 0.5rem;
+}
+
+.summary-label {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+}
+
+/* ================================================
+   响应式设计
+   ================================================ */
+@media (max-width: 1024px) {
+    .tips-summary {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .tips-header h2 {
+        font-size: 2rem;
+    }
+    
+    .tips-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .tips-categories {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .category-btn {
+        justify-content: center;
+    }
+    
+    .daily-tip {
+        padding: 1.5rem;
+    }
+    
+    .daily-tip-title {
+        font-size: 1.5rem;
+    }
+    
+    .tips-summary {
+        grid-template-columns: 1fr;
+    }
+}

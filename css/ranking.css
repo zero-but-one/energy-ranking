@@ -1,0 +1,404 @@
+/* ================================================
+   排行榜样式
+   ================================================ */
+
+/* 排行榜标签页 */
+.ranking-tabs {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-bottom: 2rem;
+    flex-wrap: wrap;
+}
+
+.tab-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.875rem 1.75rem;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-full);
+    color: var(--text-secondary);
+    font-weight: 600;
+    font-size: 0.95rem;
+    cursor: pointer;
+    transition: var(--transition-base);
+}
+
+.tab-btn i {
+    font-size: 1rem;
+}
+
+.tab-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+.tab-btn.active {
+    background: linear-gradient(135deg, var(--aurora-1), var(--aurora-3));
+    border-color: transparent;
+    color: white;
+    box-shadow: 0 4px 20px rgba(0, 212, 170, 0.3);
+}
+
+/* 排行榜列表 */
+.ranking-list {
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 1.5rem;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+}
+
+/* 排行榜项目 */
+.ranking-item {
+    display: flex;
+    align-items: center;
+    padding: 1.25rem 1.5rem;
+    margin-bottom: 0.75rem;
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid transparent;
+    border-radius: var(--radius-lg);
+    transition: var(--transition-base);
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    animation: slideInLeft 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+.ranking-item:nth-child(1) { animation-delay: 0.05s; }
+.ranking-item:nth-child(2) { animation-delay: 0.1s; }
+.ranking-item:nth-child(3) { animation-delay: 0.15s; }
+.ranking-item:nth-child(4) { animation-delay: 0.2s; }
+.ranking-item:nth-child(5) { animation-delay: 0.25s; }
+.ranking-item:nth-child(6) { animation-delay: 0.3s; }
+.ranking-item:nth-child(7) { animation-delay: 0.35s; }
+.ranking-item:nth-child(8) { animation-delay: 0.4s; }
+.ranking-item:nth-child(9) { animation-delay: 0.45s; }
+.ranking-item:nth-child(10) { animation-delay: 0.5s; }
+
+@keyframes slideInLeft {
+    from {
+        opacity: 0;
+        transform: translateX(-30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.ranking-item:last-child {
+    margin-bottom: 0;
+}
+
+.ranking-item::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background: linear-gradient(180deg, var(--aurora-1), var(--aurora-3));
+    opacity: 0;
+    transition: var(--transition-base);
+}
+
+.ranking-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border-color: var(--glass-border);
+    transform: translateX(8px);
+}
+
+.ranking-item:hover::before {
+    opacity: 1;
+}
+
+/* 前三名特殊样式 */
+.ranking-item.top-3 {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.05), rgba(251, 191, 36, 0.02));
+    border-color: rgba(251, 191, 36, 0.2);
+}
+
+.ranking-item.top-3::before {
+    background: linear-gradient(180deg, var(--color-gold), #f59e0b);
+    opacity: 1;
+}
+
+.ranking-item.rank-1 {
+    background: linear-gradient(135deg, rgba(251, 191, 36, 0.1), rgba(251, 191, 36, 0.03));
+    border-color: rgba(251, 191, 36, 0.3);
+    box-shadow: 0 0 30px rgba(251, 191, 36, 0.1);
+}
+
+.ranking-item.rank-2 {
+    background: linear-gradient(135deg, rgba(148, 163, 184, 0.08), rgba(148, 163, 184, 0.02));
+    border-color: rgba(148, 163, 184, 0.2);
+}
+
+.ranking-item.rank-2::before {
+    background: linear-gradient(180deg, var(--color-silver), #64748b);
+}
+
+.ranking-item.rank-3 {
+    background: linear-gradient(135deg, rgba(249, 115, 22, 0.08), rgba(249, 115, 22, 0.02));
+    border-color: rgba(249, 115, 22, 0.2);
+}
+
+.ranking-item.rank-3::before {
+    background: linear-gradient(180deg, var(--color-bronze), #ea580c);
+}
+
+/* 特殊情况项目 */
+.ranking-item.special::before {
+    background: linear-gradient(180deg, var(--color-warning), #d97706);
+}
+
+/* 排名数字 */
+.rank-number {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    min-width: 60px;
+    text-align: center;
+    margin-right: 1.5rem;
+    color: var(--text-secondary);
+}
+
+.ranking-item.rank-1 .rank-number {
+    font-size: 2.25rem;
+    color: var(--color-gold);
+    text-shadow: 0 0 20px rgba(251, 191, 36, 0.5);
+}
+
+.ranking-item.rank-2 .rank-number {
+    font-size: 2rem;
+    color: var(--color-silver);
+}
+
+.ranking-item.rank-3 .rank-number {
+    font-size: 1.875rem;
+    color: var(--color-bronze);
+}
+
+.ranking-item.top-3 .rank-number {
+    color: var(--color-gold);
+}
+
+/* 排名信息 */
+.rank-info {
+    flex: 1;
+}
+
+.dorm-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.25rem;
+}
+
+.dorm-location {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+    margin-bottom: 0.5rem;
+}
+
+/* 排名统计 */
+.rank-stats {
+    display: flex;
+    gap: 2rem;
+    align-items: center;
+}
+
+.stat-item {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+}
+
+.stat-item .stat-label {
+    font-size: 0.8rem;
+    color: var(--text-muted);
+}
+
+.stat-item .stat-value {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--aurora-1);
+}
+
+.stat-item .stat-value.negative {
+    color: var(--color-error);
+}
+
+/* 特殊标签 */
+.special-tag {
+    display: inline-flex;
+    align-items: center;
+    padding: 0.25rem 0.75rem;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(245, 158, 11, 0.1));
+    border: 1px solid rgba(245, 158, 11, 0.3);
+    border-radius: var(--radius-full);
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--color-warning);
+    margin-left: 1rem;
+    cursor: help;
+    transition: var(--transition-base);
+}
+
+.special-tag:hover {
+    background: rgba(245, 158, 11, 0.3);
+}
+
+/* ================================================
+   优秀寝室展示
+   ================================================ */
+.excellent-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+}
+
+.excellent-card {
+    position: relative;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    border-radius: var(--radius-xl);
+    padding: 2rem;
+    text-align: center;
+    backdrop-filter: blur(var(--glass-blur));
+    -webkit-backdrop-filter: blur(var(--glass-blur));
+    transition: var(--transition-base);
+    overflow: hidden;
+}
+
+.excellent-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--color-gold), #f59e0b);
+}
+
+.excellent-card:hover {
+    transform: translateY(-8px);
+    border-color: rgba(251, 191, 36, 0.3);
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.3),
+        0 0 60px rgba(251, 191, 36, 0.1);
+}
+
+.excellent-rank {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 3.5rem;
+    font-weight: 700;
+    color: var(--color-gold);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 30px rgba(251, 191, 36, 0.4);
+    line-height: 1;
+}
+
+.excellent-card:nth-child(1) .excellent-rank::before {
+    content: '🏆';
+    display: block;
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.excellent-card:nth-child(2) .excellent-rank {
+    color: var(--color-silver);
+    text-shadow: 0 0 30px rgba(148, 163, 184, 0.4);
+}
+
+.excellent-card:nth-child(2)::before {
+    background: linear-gradient(90deg, var(--color-silver), #64748b);
+}
+
+.excellent-card:nth-child(3) .excellent-rank {
+    color: var(--color-bronze);
+    text-shadow: 0 0 30px rgba(249, 115, 22, 0.4);
+}
+
+.excellent-card:nth-child(3)::before {
+    background: linear-gradient(90deg, var(--color-bronze), #ea580c);
+}
+
+.excellent-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 0.75rem;
+}
+
+.excellent-stats {
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    line-height: 1.8;
+    margin-bottom: 1.5rem;
+}
+
+.excellent-award {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.625rem 1.25rem;
+    background: linear-gradient(135deg, var(--color-primary), #16a34a);
+    border-radius: var(--radius-full);
+    color: white;
+    font-weight: 600;
+    font-size: 0.875rem;
+    box-shadow: 0 4px 15px rgba(34, 197, 94, 0.3);
+}
+
+/* 响应式 */
+@media (max-width: 1024px) {
+    .excellent-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 768px) {
+    .ranking-tabs {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .tab-btn {
+        justify-content: center;
+    }
+    
+    .ranking-item {
+        flex-direction: column;
+        text-align: center;
+        padding: 1.5rem;
+    }
+    
+    .rank-number {
+        margin-right: 0;
+        margin-bottom: 1rem;
+    }
+    
+    .rank-stats {
+        flex-direction: column;
+        gap: 0.75rem;
+        margin-top: 1rem;
+    }
+    
+    .special-tag {
+        margin-left: 0;
+        margin-top: 0.75rem;
+    }
+    
+    .excellent-grid {
+        grid-template-columns: 1fr;
+    }
+}
